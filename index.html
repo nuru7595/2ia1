@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intermediate Accounting — Exam Prep Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ece5d3;
+  --paper-2:#f6f1e4;
+  --ink:#232c22;
+  --ink-soft:#4d5a48;
+  --brass:#93712a;
+  --brass-deep:#6f5620;
+  --red:#8f3b34;
+  --green:#3f5d3a;
+  --line:#c7bb98;
+  --line-strong:#a89a6c;
+  --card:#f9f5e9;
+  --shadow: 0 2px 10px rgba(35,44,34,0.08);
+  --maxw: 1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background: var(--paper);
+  color:var(--ink);
+  font-family:'Source Serif 4', serif;
+  line-height:1.7;
+  font-size:16.5px;
+}
+::selection{ background: var(--brass); color:#fff; }
+
+/* ---------- top masthead ---------- */
+.masthead{
+  background: linear-gradient(180deg, var(--ink) 0%, #1b2318 100%);
+  color: var(--paper-2);
+  padding: 38px 24px 30px;
+  text-align:center;
+  border-bottom: 6px double var(--brass);
+  position: relative;
+}
+.masthead .kicker{
+  font-family:'JetBrains Mono', monospace;
+  letter-spacing:3px;
+  font-size:12px;
+  text-transform:uppercase;
+  color: var(--brass);
+  margin-bottom:10px;
+}
+.masthead h1{
+  font-family:'Spectral', serif;
+  font-weight:700;
+  font-size: clamp(28px, 5vw, 46px);
+  margin: 0 0 8px;
+  letter-spacing:0.3px;
+}
+.masthead p.sub{
+  font-family:'Source Serif 4', serif;
+  font-style: italic;
+  color:#cfc9b3;
+  max-width:700px;
+  margin: 0 auto;
+  font-size:15.5px;
+}
+.masthead .stamp{
+  position:absolute;
+  top:18px; right:24px;
+  border:2px solid var(--red);
+  color:#d98d84;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  padding:6px 10px;
+  transform: rotate(6deg);
+  border-radius:4px;
+  letter-spacing:1px;
+  opacity:0.85;
+}
+
+/* ---------- layout ---------- */
+.layout{
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display:grid;
+  grid-template-columns: 270px 1fr;
+  gap: 0;
+  align-items:start;
+}
+@media (max-width: 900px){
+  .layout{ grid-template-columns: 1fr; }
+}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  position: sticky;
+  top: 0;
+  align-self:start;
+  max-height:100vh;
+  overflow-y:auto;
+  padding: 26px 18px 40px 24px;
+  border-right: 1px solid var(--line-strong);
+}
+@media (max-width:900px){
+  .sidebar{ position:static; max-height:none; border-right:none; border-bottom: 2px solid var(--line-strong); padding-bottom:16px;}
+}
+.sidebar h2{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color: var(--brass-deep);
+  margin: 4px 0 14px;
+  border-bottom:1px solid var(--line-strong);
+  padding-bottom:8px;
+}
+.sidebar ol{
+  list-style:none;
+  margin:0; padding:0;
+  counter-reset: toc;
+}
+.sidebar li{ margin-bottom: 3px; }
+.sidebar a{
+  counter-increment: toc;
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  text-decoration:none;
+  color: var(--ink);
+  font-size:14px;
+  padding:7px 8px;
+  border-radius:3px;
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar a::before{
+  content: counter(toc, decimal-leading-zero);
+  font-family:'JetBrains Mono', monospace;
+  color: var(--brass);
+  font-size:12px;
+  flex-shrink:0;
+}
+.sidebar a:hover, .sidebar a.active{
+  background: var(--card);
+  color: var(--red);
+}
+.sidebar .note{
+  margin-top:18px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--ink-soft);
+  border-left:2px solid var(--brass);
+  padding:8px 10px;
+  background: var(--card);
+}
+
+/* ---------- main content ---------- */
+main{ padding: 30px 26px 80px; min-width:0; }
+
+.chapter{
+  background: var(--paper-2);
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  box-shadow: var(--shadow);
+  margin-bottom: 34px;
+  overflow:hidden;
+  scroll-margin-top: 14px;
+}
+.chapter > .head{
+  display:flex;
+  align-items:center;
+  gap: 18px;
+  padding: 18px 24px;
+  background: linear-gradient(180deg, #2a3527, #202a1e);
+  color: var(--paper-2);
+  border-bottom: 3px double var(--brass);
+}
+.chapter > .head .accno{
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  color: var(--brass);
+  border:1px solid var(--brass);
+  padding: 5px 9px;
+  border-radius: 3px;
+  white-space:nowrap;
+}
+.chapter > .head h2{
+  font-family:'Spectral', serif;
+  font-weight:600;
+  font-size: clamp(19px, 2.6vw, 25px);
+  margin:0;
+}
+.chapter .body{ padding: 22px 26px 8px; }
+
+.chapter .body h3{
+  font-family:'Spectral', serif;
+  color: var(--brass-deep);
+  font-size:19px;
+  margin: 26px 0 8px;
+  padding-bottom:6px;
+  border-bottom: 1px solid var(--line);
+}
+.chapter .body h3:first-child{ margin-top:4px; }
+.chapter .body h4{
+  font-family:'Spectral', serif;
+  font-size:16px;
+  color: var(--ink);
+  margin: 18px 0 6px;
+}
+.chapter .body p{ margin: 8px 0 12px; }
+.chapter .body ul, .chapter .body ol{ margin: 6px 0 14px; padding-left:22px; }
+.chapter .body li{ margin-bottom:5px; }
+
+/* box types */
+.box{
+  border-left: 4px solid var(--brass);
+  background: var(--card);
+  padding: 12px 16px;
+  margin: 14px 0;
+  border-radius: 0 4px 4px 0;
+}
+.box.law{ border-left-color: var(--green); }
+.box.law .tag{ color: var(--green); }
+.box.formula{ border-left-color: var(--red); }
+.box.formula .tag{ color: var(--red); }
+.box.example{ border-left-color: #4a6a8a; }
+.box.example .tag{ color: #4a6a8a; }
+.box .tag{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color: var(--brass-deep);
+  display:block;
+  margin-bottom:6px;
+  font-weight:700;
+}
+.formula-text{
+  font-family:'JetBrains Mono', monospace;
+  font-size:14.5px;
+  background: #f2ece0;
+  padding:8px 12px;
+  border-radius:3px;
+  display:inline-block;
+  margin: 4px 0;
+}
+
+/* tables */
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin: 14px 0 20px;
+  font-size:14.5px;
+  background: var(--paper-2);
+}
+table caption{
+  text-align:left;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-bottom:6px;
+}
+th, td{
+  border: 1px solid var(--line-strong);
+  padding: 8px 10px;
+  text-align:left;
+}
+th{
+  background: #ddd3ab;
+  font-family:'Spectral', serif;
+  font-weight:600;
+  color: var(--brass-deep);
+}
+tr:nth-child(even) td{ background: #f2ecdc; }
+td.num, th.num{ text-align:right; font-family:'JetBrains Mono', monospace; }
+
+/* T-accounts */
+.taccount{
+  display:inline-block;
+  border:1.5px solid var(--ink);
+  min-width: 220px;
+  margin: 10px 14px 10px 0;
+  font-family:'JetBrains Mono', monospace;
+  font-size:13px;
+  vertical-align:top;
+}
+.taccount .title{ text-align:center; font-weight:700; padding:5px; border-bottom:1.5px solid var(--ink); background:#e5ddc2;}
+.taccount .rows{ display:flex; }
+.taccount .side{ width:50%; padding:6px 8px; }
+.taccount .side.debit{ border-right:1.5px solid var(--ink); }
+.taccount .rowline{ display:flex; justify-content:space-between; margin-bottom:3px; }
+
+/* summary / quick recall */
+.quickbox{
+  background: #1f281c;
+  color: #ece5d3;
+  border-radius:4px;
+  padding: 16px 20px;
+  margin: 22px 0 6px;
+}
+.quickbox .tag{ color: var(--brass); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
+.quickbox ul{ margin:8px 0 0; padding-left:20px; }
+.quickbox li{ margin-bottom:5px; }
+
+/* divider */
+.ledger-divider{
+  border:none;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  height:4px;
+  margin: 30px 0;
+  opacity:0.15;
+}
+
+/* mini badges */
+.badge{
+  display:inline-block;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10.5px;
+  background: var(--brass);
+  color:#fff;
+  padding: 2px 7px;
+  border-radius:3px;
+  margin-right:6px;
+  letter-spacing:0.5px;
+}
+
+/* back to top */
+.top-link{
+  display:inline-block;
+  margin-top:10px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px;
+  color: var(--brass-deep);
+  text-decoration:none;
+  border-bottom:1px dashed var(--brass-deep);
+}
+
+footer{
+  text-align:center;
+  padding: 30px 20px 50px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:12px;
+  color: var(--ink-soft);
+}
+
+@media print{
+  .sidebar{ display:none; }
+  .layout{ grid-template-columns: 1fr; }
+  .chapter{ box-shadow:none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="stamp">EXAM READY</div>
+  <div class="kicker">National University · BBA · Accounting Department · 2nd Year</div>
+  <h1>Intermediate Accounting</h1>
+  <p class="sub">সম্পূর্ণ সিলেবাসের বেসিক থেকে অ্যাডভান্সড কনসেপ্ট — একটাই ledger-এ, প্রথমবার পড়েই যাতে বোঝা যায়।</p>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#ch1">Accounting Process &amp; Financial Statements</a></li>
+      <li><a href="#ch2">Plant Assets, Natural Resources &amp; Intangibles</a></li>
+      <li><a href="#ch3">Accounting for Investments</a></li>
+      <li><a href="#ch4">Current Liabilities &amp; Contingencies</a></li>
+      <li><a href="#ch5">Long-Term Liabilities</a></li>
+      <li><a href="#ch6">Partnership Accounting</a></li>
+      <li><a href="#ch7">Cash Flow Statement</a></li>
+      <li><a href="#ch8">Value Added Statement</a></li>
+      <li><a href="#ch9">Accounting Aspect of VAT</a></li>
+    </ol>
+    <div class="note">Tip: প্রতিটা chapter-এ <span style="color:var(--red)">লাল বক্স</span> = ফর্মুলা, <span style="color:var(--green)">সবুজ বক্স</span> = IAS/IFRS আইন, নীল বক্স = example। Exam-এর আগে শুধু এই বক্সগুলো revise করলেই দ্রুত মনে পড়বে।</div>
+  </nav>
+
+  <main>
+
+  <!-- ================= CHAPTER 1 ================= -->
+  <section class="chapter" id="ch1">
+    <div class="head">
+      <span class="accno">Acc. No. 01</span>
+      <h2>Review of Accounting Process &amp; Presentation of Financial Statements</h2>
+    </div>
+    <div class="body">
+
+      <h3>1.1 Accounting Cycle — বেসিক থেকে শুরু</h3>
+      <p>Accounting মানে হলো ব্যবসার আর্থিক লেনদেনকে চিহ্নিত করা, রেকর্ড করা, এবং শেষে একটা বোধগম্য রিপোর্ট আকারে উপস্থাপন করা। পুরো প্রক্রিয়াটাকে <strong>Accounting Cycle</strong> বলে। এটা প্রতি বছর (accounting period) পুনরাবৃত্তি হয়।</p>
+
+      <div class="box">
+        <span class="tag">ধাপে ধাপে Accounting Cycle</span>
+        <ol>
+          <li><strong>Identify transactions</strong> — কোন ঘটনাটা ব্যবসার আর্থিক অবস্থায় প্রভাব ফেলছে তা চিহ্নিত করা (source documents: invoice, cash memo)।</li>
+          <li><strong>Journalize</strong> — Journal বইতে Debit/Credit নিয়ম মেনে প্রতিটা লেনদেন লেখা (chronological order)।</li>
+          <li><strong>Post to Ledger</strong> — Journal থেকে সংশ্লিষ্ট account-এ (T-account) নিয়ে যাওয়া।</li>
+          <li><strong>Trial Balance</strong> — সব ledger account-এর balance নিয়ে Debit ও Credit যোগফল মিলিয়ে দেখা।</li>
+          <li><strong>Adjusting Entries</strong> — accrual, prepayment, depreciation ইত্যাদির জন্য সমন্বয় এন্ট্রি দেওয়া।</li>
+          <li><strong>Adjusted Trial Balance</strong> তৈরি করা।</li>
+          <li><strong>Financial Statements প্রস্তুত করা</strong> — Income Statement, Statement of Financial Position (Balance Sheet), Statement of Changes in Equity, Cash Flow Statement।</li>
+          <li><strong>Closing Entries</strong> — Revenue ও Expense account গুলো বন্ধ করে Retained Earnings-এ স্থানান্তর করা।</li>
+          <li><strong>Post-closing Trial Balance</strong> — শুধু Balance Sheet items নিয়ে চূড়ান্ত trial balance।</li>
+        </ol>
+      </div>
+
+      <h4>Debit ও Credit নিয়ম (Double Entry System)</h4>
+      <table>
+        <caption>প্রতিটা account type-এ বাড়লে/কমলে Debit না Credit হবে</caption>
+        <thead><tr><th>Account Type</th><th>বাড়লে</th><th>কমলে</th><th>Normal Balance</th></tr></thead>
+        <tbody>
+          <tr><td>Assets</td><td>Debit</td><td>Credit</td><td>Debit</td></tr>
+          <tr><td>Liabilities</td><td>Credit</td><td>Debit</td><td>Credit</td></tr>
+          <tr><td>Equity/Capital</td><td>Credit</td><td>Debit</td><td>Credit</td></tr>
+          <tr><td>Revenue/Income</td><td>Credit</td><td>Debit</td><td>Credit</td></tr>
+          <tr><td>Expenses</td><td>Debit</td><td>Credit</td><td>Debit</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box formula">
+        <span class="tag">Accounting Equation</span>
+        <div class="formula-text">Assets = Liabilities + Owner's Equity</div>
+        <p style="margin-top:8px;">এই equation-টা সবসময় balance থাকতে হবে — এটাই double-entry bookkeeping-এর ভিত্তি।</p>
+      </div>
+
+      <h3>1.2 Financial Statements — চারটি মূল Statement</h3>
+      <p>একটা সম্পূর্ণ financial statement set-এ (IAS 1 অনুযায়ী) থাকে:</p>
+      <ul>
+        <li><strong>Statement of Financial Position (Balance Sheet)</strong> — নির্দিষ্ট তারিখে কোম্পানির সম্পদ, দায় ও মালিকানার চিত্র।</li>
+        <li><strong>Statement of Comprehensive Income (Income Statement)</strong> — একটা নির্দিষ্ট সময়ের আয় ও ব্যয়ের ফলাফল (লাভ/ক্ষতি)।</li>
+        <li><strong>Statement of Changes in Equity</strong> — মালিকানার মূলধনে কী কী পরিবর্তন হলো (net income, dividend, additional investment)।</li>
+        <li><strong>Statement of Cash Flows</strong> — নগদ অর্থের প্রবাহ (Operating, Investing, Financing)।</li>
+        <li><strong>Notes to the Financial Statements</strong> — accounting policy ও ব্যাখ্যামূলক তথ্য।</li>
+      </ul>
+
+      <div class="box law">
+        <span class="tag">IAS 1 — Presentation of Financial Statements</span>
+        <p>Fair presentation, going concern assumption, accrual basis of accounting, materiality ও aggregation, offsetting না করা, তুলনামূলক তথ্য (comparative information) উপস্থাপন করার নিয়ম বলে দেয়।</p>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — সহজ Balance Sheet</span>
+        <table>
+          <thead><tr><th>Assets</th><th class="num">Tk.</th><th>Liabilities &amp; Equity</th><th class="num">Tk.</th></tr></thead>
+          <tbody>
+            <tr><td>Cash</td><td class="num">50,000</td><td>Accounts Payable</td><td class="num">20,000</td></tr>
+            <tr><td>Accounts Receivable</td><td class="num">30,000</td><td>Notes Payable</td><td class="num">10,000</td></tr>
+            <tr><td>Inventory</td><td class="num">40,000</td><td>Owner's Capital</td><td class="num">90,000</td></tr>
+            <tr><th>Total</th><th class="num">120,000</th><th>Total</th><th class="num">120,000</th></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall — Exam Point</span>
+        <ul>
+          <li>Accounting cycle-এর ৯ ধাপ ক্রম অনুযায়ী মনে রাখো।</li>
+          <li>Assets = Liabilities + Equity — সবসময় সত্য।</li>
+          <li>IAS 1-এর ৫টা statement + notes নাম বলতে পারতে হবে।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 2 ================= -->
+  <section class="chapter" id="ch2">
+    <div class="head">
+      <span class="accno">Acc. No. 02</span>
+      <h2>Plant Assets, Natural Resources &amp; Intangible Assets</h2>
+    </div>
+    <div class="body">
+
+      <h3>2.1 Plant Assets কী?</h3>
+      <p>Plant Assets (বা Property, Plant &amp; Equipment — PPE) হলো দীর্ঘমেয়াদী, physical (স্পর্শযোগ্য) সম্পদ যা ব্যবসা পরিচালনায় ব্যবহৃত হয় — বিক্রির জন্য নয়। যেমন: জমি, ভবন, মেশিনারি, যন্ত্রপাতি, আসবাবপত্র।</p>
+
+      <div class="box law">
+        <span class="tag">IAS 16 — Property, Plant and Equipment</span>
+        <p>PPE recognize হবে তখনই যখন (ক) ভবিষ্যতে অর্থনৈতিক সুবিধা আসার সম্ভাবনা থাকে এবং (খ) খরচ নির্ভরযোগ্যভাবে পরিমাপ করা যায়। Initial measurement হয় <strong>cost-এ</strong>, পরবর্তীতে <strong>Cost Model</strong> অথবা <strong>Revaluation Model</strong> ব্যবহার করা যায়।</p>
+      </div>
+
+      <h4>Acquisition Cost-এ কী কী অন্তর্ভুক্ত হয়</h4>
+      <ul>
+        <li>ক্রয়মূল্য (purchase price) — trade discount বাদ দিয়ে</li>
+        <li>Import duty, non-refundable tax</li>
+        <li>Site preparation, installation, assembly খরচ</li>
+        <li>Professional fees (architect, engineer)</li>
+        <li>প্রাথমিক delivery ও handling খরচ</li>
+        <li>Asset বসানোর জায়গায় নিয়ে আসার পরিবহন খরচ</li>
+      </ul>
+      <p><em>যা অন্তর্ভুক্ত হয় না:</em> সাধারণ administrative overhead, প্রশিক্ষণ খরচ, প্রাথমিক লোকসান (start-up losses)।</p>
+
+      <h3>2.2 Depreciation-এর Nature</h3>
+      <p>Depreciation কোনো সম্পদের বাজারমূল্য কমে যাওয়া (valuation) না — এটা হলো সম্পদের খরচকে তার উপযোগী জীবনকালের (useful life) মধ্যে ব্যবস্থিতভাবে বণ্টন (cost allocation) করা।</p>
+
+      <div class="box">
+        <span class="tag">Cost Allocation বনাম Valuation</span>
+        <p><strong>Cost Allocation:</strong> Depreciation শুধু হিসাব-খাতায় খরচ ভাগ করার একটা পদ্ধতি — সম্পদের প্রকৃত বাজারমূল্য কী তা বলে না। <strong>Valuation</strong> মানে সম্পদের প্রকৃত বর্তমান মূল্য নির্ধারণ করা, যেটা Depreciation Accounting-এর উদ্দেশ্য না।</p>
+      </div>
+
+      <p><strong>Depreciation ও Cash Flow:</strong> Depreciation একটা non-cash expense — এতে সরাসরি নগদ টাকা বের হয় না। তবে এটা taxable income কমায়, ফলে tax কম দিতে হয় (tax shield), যা পরোক্ষভাবে cash flow-কে প্রভাবিত করে। তাই Cash Flow Statement-এ (indirect method) Depreciation net income-এর সাথে <strong>যোগ করা হয়</strong>।</p>
+
+      <h3>2.3 Depreciation-এর তিনটি মূল উপাদান</h3>
+      <table>
+        <thead><tr><th>উপাদান</th><th>ব্যাখ্যা</th></tr></thead>
+        <tbody>
+          <tr><td>Cost</td><td>সম্পদ কেনা ও প্রস্তুত করার মোট খরচ</td></tr>
+          <tr><td>Salvage/Residual Value</td><td>উপযোগী জীবনকাল শেষে যে মূল্যে বিক্রি করা যাবে বলে অনুমান</td></tr>
+          <tr><td>Useful Life</td><td>সম্পদটি কতদিন বা কত একক উৎপাদনে ব্যবহারযোগ্য থাকবে</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.4 Depreciation Methods</h3>
+
+      <h4>ক) Straight-Line Method</h4>
+      <div class="box formula">
+        <span class="tag">Formula</span>
+        <div class="formula-text">Depreciation per year = (Cost − Salvage Value) ÷ Useful Life</div>
+      </div>
+
+      <h4>খ) Units-of-Activity (Production) Method</h4>
+      <div class="box formula">
+        <span class="tag">Formula</span>
+        <div class="formula-text">Rate per unit = (Cost − Salvage Value) ÷ Total Estimated Units<br>Depreciation = Rate per unit × Units produced in the year</div>
+      </div>
+
+      <h4>গ) Declining-Balance Method (Accelerated)</h4>
+      <div class="box formula">
+        <span class="tag">Formula</span>
+        <div class="formula-text">Rate = (1 ÷ Useful Life) × 2  (Double Declining)<br>Depreciation = Book Value at beginning of year × Rate</div>
+        <p style="margin-top:6px;">খেয়াল রাখতে হবে: এই method-এ salvage value বিয়োগ করা হয় না রেট হিসাবের সময়, কিন্তু book value কখনো salvage value-এর নিচে নামানো যাবে না।</p>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — তিনটা Method-এর তুলনা</span>
+        <p>Machine cost = Tk. 55,000; Salvage = Tk. 5,000; Useful life = 5 years; Total estimated units = 100,000</p>
+        <table>
+          <thead><tr><th>Method</th><th>Year 1 Depreciation</th></tr></thead>
+          <tbody>
+            <tr><td>Straight-Line</td><td class="num">(55,000−5,000)/5 = 10,000</td></tr>
+            <tr><td>Units of Activity (ধরি 20,000 units)</td><td class="num">(50,000/100,000)×20,000 = 10,000</td></tr>
+            <tr><td>Double Declining Balance</td><td class="num">55,000 × (2/5) = 22,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Recording of Depreciation — Journal Entry</h4>
+      <div class="taccount">
+        <div class="title">Journal Entry (প্রতি বছর শেষে)</div>
+        <div class="rows"><div class="side debit">
+          <div class="rowline"><span>Depreciation Expense</span><span>Dr.</span></div>
+        </div><div class="side credit">
+          <div class="rowline"><span>Accumulated Depreciation</span><span>Cr.</span></div>
+        </div></div>
+      </div>
+
+      <h3>2.5 সম্পদের ব্যয় বৃদ্ধি (Extension/Improvement) ও Depreciation-এর ওপর প্রভাব</h3>
+      <ul>
+        <li><strong>Ordinary Repairs</strong> — সাধারণ মেরামত, expense হিসেবে দেখানো হয়, capitalize হয় না।</li>
+        <li><strong>Additions</strong> — নতুন অংশ যোগ করা (যেমন নতুন কক্ষ) — capitalize করা হয়, নতুন depreciation base তৈরি হয়।</li>
+        <li><strong>Improvements &amp; Replacements</strong> — সম্পদের efficiency/life বাড়ায় — capitalize হয়।</li>
+        <li>যদি useful life বা salvage value পরিবর্তন হয়, তাহলে <strong>ভবিষ্যতের জন্য</strong> (prospectively) নতুন হারে depreciation হিসাব করতে হয় — পুরোনো বছরগুলো revise করা হয় না।</li>
+      </ul>
+
+      <h3>2.6 Disposition (বিক্রয়/অপসারণ) of Plant Assets</h3>
+      <p>Plant Asset বিক্রি, বিনিময় বা বাতিল করার সময় আগে চলতি বছরের depreciation আপডেট করে নিতে হয়, তারপর gain/loss হিসাব করতে হয়।</p>
+      <div class="box formula">
+        <span class="tag">Formula</span>
+        <div class="formula-text">Book Value = Cost − Accumulated Depreciation<br>Gain/(Loss) = Sale Proceeds − Book Value</div>
+      </div>
+      <div class="box example">
+        <span class="tag">Example</span>
+        <p>Cost = Tk. 20,000; Accumulated Depreciation = Tk. 15,000; বিক্রয়মূল্য = Tk. 6,000। Book Value = 20,000 − 15,000 = 5,000। Gain = 6,000 − 5,000 = Tk. 1,000 (লাভ)।</p>
+      </div>
+
+      <h3>2.7 Natural Resources (প্রাকৃতিক সম্পদ)</h3>
+      <p>যেমন: খনিজ সম্পদ, তেল-গ্যাস ক্ষেত্র, বনভূমি। এগুলোর acquisition cost-এর মধ্যে সম্পদ অনুসন্ধান, উন্নয়ন ও ভবিষ্যতে জমি পুনর্বহাল খরচও (restoration cost) যুক্ত হতে পারে।</p>
+
+      <div class="box formula">
+        <span class="tag">Depletion Formula (Units-of-Activity ভিত্তিক)</span>
+        <div class="formula-text">Depletion per unit = (Cost − Salvage Value) ÷ Total Estimated Recoverable Units<br>Depletion Expense = Depletion per unit × Units extracted this year</div>
+      </div>
+
+      <div class="box law">
+        <span class="tag">IFRS 6 — Exploration for and Evaluation of Mineral Resources</span>
+        <p>খনিজ সম্পদ অনুসন্ধান ও মূল্যায়ন সংক্রান্ত ব্যয় (E&amp;E expenditure) কীভাবে হিসাবভুক্ত করতে হবে তার সীমিত নির্দেশনা দেয়, যতক্ষণ না technical feasibility ও commercial viability প্রমাণিত হয়। কোম্পানি নিজস্ব accounting policy তৈরি করতে পারে, কিন্তু ধারাবাহিকভাবে (consistently) প্রয়োগ করতে হবে।</p>
+      </div>
+
+      <h3>2.8 Intangible Assets — Amortization</h3>
+      <p>Intangible Assets হলো এমন সম্পদ যার কোনো ভৌত অস্তিত্ব (physical substance) নেই, কিন্তু ব্যবসাকে অর্থনৈতিক সুবিধা দেয়। যেমন: Patent, Copyright, Trademark, Franchise, Goodwill।</p>
+
+      <div class="box law">
+        <span class="tag">IAS 38 — Intangible Assets</span>
+        <p>Recognition-এর শর্ত: identifiable হতে হবে, নিয়ন্ত্রণ (control) থাকতে হবে, এবং ভবিষ্যৎ অর্থনৈতিক সুবিধা আসতে হবে। <strong>নির্দিষ্ট (finite) useful life</strong>-এর intangible amortize করা হয়; <strong>অনির্দিষ্ট (indefinite) useful life</strong>-এর intangible (যেমন Goodwill) amortize না করে বার্ষিক impairment test করা হয়।</p>
+      </div>
+
+      <div class="box formula">
+        <span class="tag">Amortization Formula</span>
+        <div class="formula-text">Amortization Expense (Straight-Line) = Cost ÷ Useful Life (বা Legal Life, যেটা কম)</div>
+      </div>
+
+      <table>
+        <caption>সাধারণ Intangible Assets ও তাদের বৈশিষ্ট্য</caption>
+        <thead><tr><th>সম্পদ</th><th>বৈশিষ্ট্য</th></tr></thead>
+        <tbody>
+          <tr><td>Patent</td><td>নতুন আবিষ্কারের একচেটিয়া অধিকার — সাধারণত ২০ বছর</td></tr>
+          <tr><td>Copyright</td><td>সাহিত্য/শিল্পকর্মের অধিকার — লেখকের জীবনকাল + ৫০/৭০ বছর</td></tr>
+          <tr><td>Trademark/Trade Name</td><td>নির্দিষ্ট প্রতীক/নাম ব্যবহারের অধিকার — indefinite life হতে পারে, amortize হয় না সাধারণত</td></tr>
+          <tr><td>Franchise</td><td>নির্দিষ্ট এলাকায় ব্যবসা করার অধিকার — চুক্তির মেয়াদ অনুযায়ী amortize</td></tr>
+          <tr><td>Goodwill</td><td>ব্যবসা ক্রয়ের সময় fair value-এর অতিরিক্ত মূল্য — amortize হয় না, impairment test হয় প্রতি বছর</td></tr>
+        </tbody>
+      </table>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Depreciation = cost allocation, valuation নয়।</li>
+          <li>৩টা depreciation method-এর formula মুখস্থ রাখো — exam-এ numerical প্রায়ই আসে।</li>
+          <li>Depletion = natural resources-এর জন্য, Amortization = intangible-এর জন্য, Depreciation = tangible plant assets-এর জন্য — নাম গুলিয়ে ফেলো না।</li>
+          <li>Goodwill amortize হয় না — শুধু impairment test হয় (IAS 36)।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER: IAS 36 note bridging ================= -->
+  <section class="chapter" id="ch2b">
+    <div class="head">
+      <span class="accno">Note</span>
+      <h2>IAS 36 — Impairment of Assets (সংক্ষিপ্ত)</h2>
+    </div>
+    <div class="body">
+      <p>যখন কোনো সম্পদের বহির্মূল্য (carrying amount) তার recoverable amount-এর চেয়ে বেশি হয়ে যায়, তখন impairment loss রেকর্ড করতে হয়।</p>
+      <div class="box formula">
+        <span class="tag">Formula</span>
+        <div class="formula-text">Recoverable Amount = Higher of (Fair Value − Cost to Sell) and Value in Use<br>Impairment Loss = Carrying Amount − Recoverable Amount</div>
+      </div>
+      <div class="box law">
+        <span class="tag">IAS 36 মূল নিয়ম</span>
+        <p>প্রতি রিপোর্টিং তারিখে সম্পদের impairment-এর কোনো লক্ষণ (indication) আছে কিনা যাচাই করতে হয়। Goodwill ও indefinite-life intangible-এর জন্য প্রতি বছর বাধ্যতামূলকভাবে impairment test করতে হয়, লক্ষণ থাকুক বা না থাকুক।</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 3 ================= -->
+  <section class="chapter" id="ch3">
+    <div class="head">
+      <span class="accno">Acc. No. 03</span>
+      <h2>Accounting for Investments</h2>
+    </div>
+    <div class="body">
+
+      <h3>3.1 ভূমিকা — কেন Investment?</h3>
+      <p>কোম্পানি উদ্বৃত্ত নগদ টাকা দিয়ে অন্য কোম্পানির শেয়ার (Equity Security) বা বন্ড/সরকারি সিকিউরিটি (Debt Security) কিনে বিনিয়োগ করতে পারে — উদ্দেশ্য হয় সুদ/লভ্যাংশ আয় করা অথবা মূল্যবৃদ্ধি থেকে লাভ করা।</p>
+
+      <div class="box law">
+        <span class="tag">IFRS 9 (বর্তমান মান) ও IAS 39 (পুরোনো মান — পাঠ্যক্রমে এখনো পড়ানো হয়)</span>
+        <p>Financial Instrument recognize ও measure করার নিয়ম বলে দেয়। IAS 39-এর অধীনে বিনিয়োগকে ৪ ভাগে ভাগ করা হতো, IFRS 9 এটাকে সরল করে মূলত Amortized Cost, FVOCI ও FVTPL — এই তিন ভাগে ভাগ করেছে। পরীক্ষার সিলেবাসে IAS 39-এর classical classification (HTM, AFS, Trading) পড়ানো হয়, তাই দুটোই জানা দরকার।</p>
+      </div>
+
+      <h3>3.2 Investment in Debt Securities — তিন ধরনের Classification</h3>
+
+      <table>
+        <thead><tr><th>ধরন</th><th>বৈশিষ্ট্য</th><th>Measurement</th><th>Unrealized Gain/Loss</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Held-to-Maturity (HTM)</strong></td><td>মেয়াদপূর্তি পর্যন্ত রাখার নিশ্চিত ইচ্ছা ও সামর্থ্য আছে</td><td>Amortized Cost</td><td>রিপোর্ট করা হয় না (fair value পরিবর্তন উপেক্ষা করা হয়)</td></tr>
+          <tr><td><strong>Trading Securities</strong></td><td>স্বল্পমেয়াদী মুনাফার জন্য কেনা-বেচার উদ্দেশ্যে</td><td>Fair Value</td><td>Income Statement-এ (net income-এ প্রভাব ফেলে)</td></tr>
+          <tr><td><strong>Available-for-Sale (AFS)</strong></td><td>HTM বা Trading — কোনোটাতেই পড়ে না</td><td>Fair Value</td><td>Other Comprehensive Income (OCI)-তে — Equity-তে জমা হয়, income statement-এ না</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box formula">
+        <span class="tag">Effective Interest Method — Bond Investment Amortization</span>
+        <div class="formula-text">Interest Revenue = Carrying Value (beginning) × Market/Effective Rate<br>Cash Received = Face Value × Stated/Coupon Rate<br>Discount/Premium Amortization = Interest Revenue − Cash Received</div>
+      </div>
+
+      <h3>3.3 Investment in Equity Securities</h3>
+
+      <h4>ক) Fair Value Method (মালিকানা &lt; ২০%, significant influence নেই)</h4>
+      <ul>
+        <li>বিনিয়োগ প্রাথমিকভাবে cost-এ রেকর্ড হয়।</li>
+        <li>পরবর্তীতে fair value-তে report করা হয়, unrealized gain/loss হয় net income বা OCI-তে (classification অনুযায়ী)।</li>
+        <li>Dividend পেলে <strong>Dividend Revenue</strong> হিসেবে income statement-এ রেকর্ড হয়।</li>
+      </ul>
+
+      <h4>খ) Equity Method (মালিকানা ২০%–৫০%, significant influence আছে)</h4>
+      <div class="box formula">
+        <span class="tag">Equity Method — মূল নিয়ম</span>
+        <div class="formula-text">প্রাথমিক রেকর্ড: Investment A/c Dr. — Cost-এ<br>Investee-র লাভের অংশ: Investment A/c Dr., Investment Revenue Cr. (মালিকানা % × Net Income)<br>Dividend পেলে: Cash Dr., Investment A/c Cr. (এটা Investment-এর মূল্য কমায়, Revenue না)</div>
+      </div>
+      <p>Equity method-এ Investment account-এর balance প্রতিনিয়ত পরিবর্তিত হয় — investee কোম্পানির লাভ-ক্ষতি ও dividend অনুযায়ী।</p>
+
+      <div class="box example">
+        <span class="tag">Example — Equity Method</span>
+        <p>A কোম্পানি B কোম্পানির ৩০% শেয়ার Tk. 100,000-এ কিনলো। B-এর বছরের Net Income = Tk. 50,000, এবং B Tk. 20,000 dividend দিলো।</p>
+        <ul>
+          <li>A-এর আয়ের অংশ = 30% × 50,000 = Tk. 15,000 (Investment Revenue হিসেবে যোগ হবে)</li>
+          <li>Dividend প্রাপ্তি = 30% × 20,000 = Tk. 6,000 (Investment থেকে বিয়োগ হবে)</li>
+          <li>বছর শেষে Investment Balance = 100,000 + 15,000 − 6,000 = Tk. 109,000</li>
+        </ul>
+      </div>
+
+      <h3>3.4 Other Reporting Issues</h3>
+      <ul>
+        <li><strong>Financial Statement Presentation:</strong> Trading securities ও current portion of AFS/HTM current asset হিসেবে, বাকি long-term investment হিসেবে Balance Sheet-এ দেখানো হয়।</li>
+        <li><strong>Impairment of Value:</strong> যদি বিনিয়োগের মূল্যহ্রাস স্থায়ী (other-than-temporary) মনে হয়, তাহলে impairment loss income statement-এ রেকর্ড করতে হয়, এবং নতুন cost basis তৈরি হয়।</li>
+        <li><strong>Transfers between Categories:</strong> একটা বিনিয়োগ এক শ্রেণী থেকে আরেক শ্রেণীতে transfer হলে transfer তারিখের fair value ব্যবহার করে transfer করা হয়, এবং সংশ্লিষ্ট নিয়ম অনুযায়ী gain/loss নির্ধারিত হয়।</li>
+        <li><strong>Fair Value Controversy:</strong> সমালোচকরা বলেন fair value accounting আর্থিক বাজারের অস্থিরতা (volatility) বাড়িয়ে দেয় এবং procyclical প্রভাব ফেলে (২০০৮ আর্থিক সংকটের সময় এই বিতর্ক প্রবল হয়েছিল), অন্যদিকে সমর্থকরা বলেন এটা বিনিয়োগকারীদের প্রকৃত অর্থনৈতিক অবস্থা জানায়।</li>
+      </ul>
+
+      <h3>3.5 IAS 40 — Investment Property</h3>
+      <div class="box law">
+        <span class="tag">IAS 40 — Investment Property</span>
+        <p>Investment Property হলো এমন জমি বা ভবন যা ভাড়া থেকে আয় বা মূলধন মূল্যবৃদ্ধির (capital appreciation) জন্য রাখা হয় — নিজের ব্যবসায়িক ব্যবহারের জন্য বা বিক্রির জন্য নয়। এটাকে দুইভাবে পরিমাপ করা যায়:</p>
+        <ul>
+          <li><strong>Fair Value Model</strong> — প্রতি রিপোর্টিং তারিখে fair value-তে আপডেট করা হয়, পরিবর্তন income statement-এ যায়, depreciation দিতে হয় না।</li>
+          <li><strong>Cost Model</strong> — IAS 16-এর মতো cost থেকে depreciation বিয়োগ করে দেখানো হয় (কোম্পানি একবার model বেছে নিলে সব investment property-তে সেটাই প্রয়োগ করতে হয়)।</li>
+        </ul>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>HTM = Amortized Cost, Trading = Fair Value (I/S-এ), AFS = Fair Value (OCI-তে) — এই তিনটা গুলিয়ে ফেলো না।</li>
+          <li>Equity method-এ dividend Investment থেকে বিয়োগ হয়, revenue হিসেবে না — এটা exam-এ সবচেয়ে বেশি ভুল হয়।</li>
+          <li>Significant influence-এর সাধারণ সীমা: ২০%–৫০% মালিকানা।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 4 ================= -->
+  <section class="chapter" id="ch4">
+    <div class="head">
+      <span class="accno">Acc. No. 04</span>
+      <h2>Current Liabilities &amp; Contingencies</h2>
+    </div>
+    <div class="body">
+
+      <h3>4.1 Current Liabilities কী?</h3>
+      <p>Current Liabilities হলো এমন দায় যা আগামী এক বছরের মধ্যে অথবা এক অপারেটিং সাইকেলের মধ্যে (যেটা বেশি) নগদ, পণ্য বা সেবা দিয়ে পরিশোধ করতে হবে।</p>
+
+      <table>
+        <caption>সাধারণ Current Liabilities-এর ধরন</caption>
+        <thead><tr><th>ধরন</th><th>উদাহরণ</th></tr></thead>
+        <tbody>
+          <tr><td>Accounts Payable</td><td>বাকিতে পণ্য/সেবা কেনা</td></tr>
+          <tr><td>Notes Payable</td><td>স্বল্পমেয়াদী প্রতিশ্রুতিপত্র</td></tr>
+          <tr><td>Current portion of Long-Term Debt</td><td>দীর্ঘমেয়াদী ঋণের যে অংশ আগামী বছরে দিতে হবে</td></tr>
+          <tr><td>Accrued Liabilities</td><td>বেতন, সুদ, কর — যা হয়ে গেছে কিন্তু এখনও পরিশোধ হয়নি</td></tr>
+          <tr><td>Unearned Revenue</td><td>আগাম টাকা নেওয়া হয়েছে, সেবা এখনও দেওয়া হয়নি</td></tr>
+          <tr><td>Dividends Payable</td><td>ঘোষিত কিন্তু অপরিশোধিত লভ্যাংশ</td></tr>
+          <tr><td>Sales Tax/VAT Payable</td><td>গ্রাহকের কাছ থেকে সংগ্রহ করা কর, সরকারকে দিতে হবে</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4.2 Contingencies — সম্ভাব্য দায়/সুবিধা</h3>
+      <p>Contingency হলো এমন একটা অনিশ্চিত পরিস্থিতি যার ফলাফল ভবিষ্যতে কোনো ঘটনার ওপর নির্ভর করে (যেমন মামলার রায়)।</p>
+
+      <h4>Gain Contingencies (সম্ভাব্য লাভ)</h4>
+      <p>ভবিষ্যতে লাভ হতে পারে এমন অনিশ্চিত পরিস্থিতি — <strong>রক্ষণশীলতার নীতি (conservatism)</strong> অনুসারে এটা সাধারণত রেকর্ড করা হয় না, শুধু Notes-এ প্রকাশ (disclose) করা হয়, যতক্ষণ না প্রায় নিশ্চিত (virtually certain) হয়।</p>
+
+      <h4>Loss Contingencies (সম্ভাব্য ক্ষতি)</h4>
+      <div class="box law">
+        <span class="tag">IAS 37 — Provisions, Contingent Liabilities and Contingent Assets</span>
+        <p>Loss contingency-কে তিনটা ভাগে ভাগ করা হয়েছে, সম্ভাবনার ভিত্তিতে:</p>
+        <table>
+          <thead><tr><th>Probability</th><th>Accounting Treatment</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Probable</strong> (ঘটার সম্ভাবনা বেশি) এবং পরিমাণ নির্ভরযোগ্যভাবে অনুমানযোগ্য</td><td>দায় হিসেবে রেকর্ড (accrue) করতে হবে — একে <strong>Provision</strong> বলে</td></tr>
+            <tr><td><strong>Possible</strong> (ঘটতেও পারে, নাও পারে)</td><td>শুধু Notes-এ প্রকাশ (disclose) করতে হবে, রেকর্ড করা যাবে না</td></tr>
+            <tr><td><strong>Remote</strong> (ঘটার সম্ভাবনা খুবই কম)</td><td>কিছুই করতে হবে না — না রেকর্ড, না disclose</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box formula">
+        <span class="tag">Provision Journal Entry (Probable + Estimable)</span>
+        <div class="formula-text">Loss/Expense A/c ............. Dr.<br>&nbsp;&nbsp;&nbsp;&nbsp;Estimated Liability/Provision A/c ... Cr.</div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — Warranty Provision</span>
+        <p>একটা কোম্পানি বছরে Tk. 10,00,000 বিক্রি করলো, এবং অভিজ্ঞতা থেকে জানে যে বিক্রয়ের ২% পরিমাণ warranty খরচ হবে। Provision = 2% × 10,00,000 = Tk. 20,000। এন্ট্রি: Warranty Expense Dr. 20,000; Estimated Warranty Liability Cr. 20,000।</p>
+      </div>
+
+      <h3>4.3 Presentation</h3>
+      <ul>
+        <li>Current Liabilities সাধারণত তারল্যের ক্রম (order of liquidity) বা মেয়াদপূর্তির ক্রম অনুযায়ী দেখানো হয়, Balance Sheet-এ Non-current Liabilities-এর আগে।</li>
+        <li>Contingent Liabilities (যেগুলো record করা হয়নি) শুধুমাত্র Notes-এ বিস্তারিতভাবে বর্ণনা করতে হয় — প্রকৃতি, আনুমানিক আর্থিক প্রভাব, অনিশ্চয়তার মাত্রা।</li>
+      </ul>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Probable + Estimable = Record; Possible = Disclose only; Remote = কিছুই করার দরকার নেই — এই তিন ধাপ মুখস্থ রাখো।</li>
+          <li>Gain contingency-তে conservatism apply হয় — সহজে রেকর্ড করা হয় না।</li>
+          <li>IAS 37 = Provisions, Contingent Liabilities, Contingent Assets — নাম ও নম্বর মিলিয়ে রাখো।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 5 ================= -->
+  <section class="chapter" id="ch5">
+    <div class="head">
+      <span class="accno">Acc. No. 05</span>
+      <h2>Accounting for Long-Term Liabilities</h2>
+    </div>
+    <div class="body">
+
+      <h3>5.1 Bonds — Nature ও Basic ধারণা</h3>
+      <p>Bond হলো একটা দীর্ঘমেয়াদী ঋণপত্র — কোম্পানি জনগণ/প্রতিষ্ঠানের কাছ থেকে টাকা ধার নেয় এবং প্রতিশ্রুতি দেয় নির্দিষ্ট তারিখে (maturity date) মূল টাকা এবং নির্দিষ্ট বিরতিতে সুদ (interest) পরিশোধ করবে।</p>
+      <ul>
+        <li><strong>Face Value/Par Value:</strong> মেয়াদপূর্তিতে যে টাকা ফেরত দিতে হবে।</li>
+        <li><strong>Stated/Coupon/Nominal Rate:</strong> bond সার্টিফিকেটে লেখা সুদের হার — এর ভিত্তিতে নগদ সুদ পরিশোধ হয়।</li>
+        <li><strong>Market/Effective/Yield Rate:</strong> বিনিয়োগকারীরা প্রকৃতপক্ষে যে হারে আয় চান — বাজারের চাহিদা-জোগানে নির্ধারিত হয়।</li>
+      </ul>
+
+      <h3>5.2 Bond ইস্যু মূল্য — Premium, Discount না Par</h3>
+      <table>
+        <thead><tr><th>শর্ত</th><th>ফলাফল</th></tr></thead>
+        <tbody>
+          <tr><td>Stated Rate = Market Rate</td><td>Bond সমমূল্যে (at Par) বিক্রি হয়</td></tr>
+          <tr><td>Stated Rate &lt; Market Rate</td><td>Bond ছাড়ে (at Discount) বিক্রি হয় — কারণ কম সুদ দিচ্ছে, তাই কম দামে বিক্রি করতে হবে</td></tr>
+          <tr><td>Stated Rate &gt; Market Rate</td><td>Bond প্রিমিয়ামে (at Premium) বিক্রি হয় — বেশি সুদ দিচ্ছে বলে বেশি দামে বিক্রি হয়</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box formula">
+        <span class="tag">Bond ইস্যু মূল্য নির্ধারণ (Present Value ভিত্তিতে)</span>
+        <div class="formula-text">Issue Price = PV of Face Value (single sum, market rate-এ) + PV of Interest Payments (annuity, market rate-এ)</div>
+      </div>
+
+      <h3>5.3 Effective Interest Method — Amortization</h3>
+      <p>Discount বা Premium-কে bond-এর মেয়াদকালে amortize (ধীরে ধীরে খরচ/আয় হিসেবে সমন্বয়) করতে হয়, যাতে প্রতি বছরের interest expense প্রকৃত effective rate প্রতিফলিত করে।</p>
+
+      <div class="box formula">
+        <span class="tag">প্রতি সময়কালের হিসাব</span>
+        <div class="formula-text">Interest Expense = Carrying Value (beginning) × Effective/Market Rate<br>Cash Interest Paid = Face Value × Stated Rate<br>Discount Amortization = Interest Expense − Cash Paid (discount হলে amortization যোগ হয় carrying value-তে)<br>Premium Amortization = Cash Paid − Interest Expense (premium হলে amortization বিয়োগ হয় carrying value থেকে)</div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — Discount Bond Amortization Schedule (আংশিক)</span>
+        <p>Face Value = Tk. 100,000; Stated Rate = 8%; Market Rate = 10%; Issue Price ধরি Tk. 92,278 (discount = 7,722); বার্ষিক সুদ পরিশোধ।</p>
+        <table>
+          <thead><tr><th>বছর</th><th class="num">Cash Paid (8%)</th><th class="num">Interest Expense (10%)</th><th class="num">Discount Amortized</th><th class="num">Carrying Value (শেষে)</th></tr></thead>
+          <tbody>
+            <tr><td>শুরুতে</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">92,278</td></tr>
+            <tr><td>Year 1</td><td class="num">8,000</td><td class="num">9,228</td><td class="num">1,228</td><td class="num">93,506</td></tr>
+            <tr><td>Year 2</td><td class="num">8,000</td><td class="num">9,351</td><td class="num">1,351</td><td class="num">94,857</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:6px;">লক্ষ্য করো: প্রতি বছর carrying value বাড়ছে এবং মেয়াদ শেষে ঠিক Face Value (100,000)-এ গিয়ে পৌঁছাবে।</p>
+      </div>
+
+      <h3>5.4 Zero-Coupon Bond</h3>
+      <p>এই bond-এ কোনো periodic নগদ সুদ পরিশোধ করা হয় না — পুরো সুদটাই discount আকারে থাকে। বিনিয়োগকারী Face Value-এর চেয়ে অনেক কম দামে bond কেনে এবং মেয়াদপূর্তিতে পুরো Face Value পায়। সুদ প্রতি বছর effective interest method দিয়ে accrue (জমা) করা হয়, যদিও নগদ টাকার লেনদেন হয় না।</p>
+
+      <h3>5.5 Long-Term Notes Payable</h3>
+      <p>Notes Payable-ও Bond-এর মতোই কাজ করে, তবে সাধারণত একজন ঋণদাতার (lender) সাথে সরাসরি চুক্তি হয়। এটাকেও Present Value কনসেপ্ট দিয়ে মূল্যায়ন করে effective interest method-এ amortize করা হয় (bond-এর মতোই)।</p>
+
+      <h3>5.6 Convertible Bonds</h3>
+      <p>Convertible Bond হলো এমন bond যা ভবিষ্যতে বিনিয়োগকারী চাইলে কোম্পানির সাধারণ শেয়ারে (common stock) রূপান্তর করতে পারবে — এতে liability feature ও equity feature দুটোই থাকে।</p>
+      <ul>
+        <li>কনভার্সন হলে bond-এর carrying value এবং সংশ্লিষ্ট discount/premium/issue cost বাদ দিয়ে নতুন Common Stock ও Additional Paid-in Capital হিসাবে transfer করা হয় (Book Value Method — সবচেয়ে বহুল প্রচলিত পদ্ধতি)।</li>
+        <li>এই রূপান্তরে সাধারণত কোনো gain/loss রেকর্ড করা হয় না।</li>
+      </ul>
+
+      <h3>5.7 অন্যান্য Long-Term Liabilities</h3>
+      <ul>
+        <li><strong>Lease Obligations</strong> — দীর্ঘমেয়াদী ভাড়া চুক্তির দায়</li>
+        <li><strong>Pension Obligations</strong> — কর্মচারীদের অবসরকালীন সুবিধার দায়</li>
+        <li><strong>Long-Term Notes/Mortgage Payable</strong> — জামানত-ভিত্তিক দীর্ঘমেয়াদী ঋণ</li>
+      </ul>
+
+      <div class="box law">
+        <span class="tag">IFRS 9 &amp; IAS 39 — প্রাসঙ্গিকতা</span>
+        <p>Long-term liabilities (bond, note) initial recognition-এ fair value-তে (সাধারণত transaction cost বিয়োগ করে) রেকর্ড হয়, এবং পরবর্তীতে <strong>Amortized Cost</strong>-এ পরিমাপ করা হয়, effective interest method ব্যবহার করে — এটাই debt liability accounting-এর মূল ভিত্তি।</p>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Stated Rate &lt; Market Rate → Discount; Stated Rate &gt; Market Rate → Premium — উল্টো মনে রাখলে exam-এ ভুল হবে।</li>
+          <li>Discount হলে carrying value বছর বছর বাড়ে, Premium হলে কমে — শেষে দুটোই Face Value-এ মিলবে।</li>
+          <li>Effective Interest Expense সবসময় শুরুর Carrying Value দিয়ে হিসাব হয়, Face Value দিয়ে না।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 6 ================= -->
+  <section class="chapter" id="ch6">
+    <div class="head">
+      <span class="accno">Acc. No. 06</span>
+      <h2>Partnership Accounting</h2>
+    </div>
+    <div class="body">
+
+      <h3>6.1 Partnership-এর বেসিক বৈশিষ্ট্য</h3>
+      <ul>
+        <li><strong>Association of Individuals:</strong> দুই বা তার বেশি ব্যক্তি মিলে ব্যবসা পরিচালনা করে।</li>
+        <li><strong>Mutual Agency:</strong> প্রত্যেক partner অন্য partner-দের পক্ষে ব্যবসায়িক সিদ্ধান্ত নেওয়ার অধিকার রাখে।</li>
+        <li><strong>Limited Life:</strong> কোনো partner-এর মৃত্যু, অবসর, দেউলিয়া হওয়া বা নতুন partner যোগদানে পুরনো partnership বিলুপ্ত হয়ে নতুনটা তৈরি হয়।</li>
+        <li><strong>Unlimited Liability:</strong> সাধারণ partnership-এ প্রত্যেক partner ব্যক্তিগতভাবে ব্যবসার সব দায়ের জন্য দায়বদ্ধ।</li>
+        <li><strong>Co-ownership of Property:</strong> partnership-এ বিনিয়োগ করা সম্পদ সব partner-এর যৌথ মালিকানায় থাকে।</li>
+        <li><strong>Participation in Income:</strong> Net Income/Loss partnership agreement অনুযায়ী ভাগ হয় (সমান অনুপাতে, মূলধন অনুপাতে, বা চুক্তি অনুযায়ী)।</li>
+      </ul>
+
+      <h4>মূল Capital Accounts</h4>
+      <p>প্রতিটা partner-এর আলাদা <strong>Capital Account</strong> ও <strong>Drawing Account</strong> থাকে। মুনাফা বণ্টন, উত্তোলন (withdrawal), অতিরিক্ত বিনিয়োগ — সব Capital Account-এ প্রতিফলিত হয়।</p>
+
+      <h3>6.2 Admission of a New Partner (নতুন Partner যোগদান)</h3>
+      <p>নতুন partner দুইভাবে যোগ দিতে পারে:</p>
+      <ul>
+        <li><strong>বিদ্যমান partner-এর কাছ থেকে interest কিনে</strong> — এটা partner-দের মধ্যে ব্যক্তিগত লেনদেন, partnership-এর মোট সম্পদ পরিবর্তন হয় না, শুধু Capital Account-এ নাম বদল হয়।</li>
+        <li><strong>Partnership-এ নতুন মূলধন বিনিয়োগ করে</strong> — এতে partnership-এর মোট সম্পদ ও মূলধন বাড়ে।</li>
+      </ul>
+
+      <h4>Goodwill/Bonus পদ্ধতি — নতুন Partner যোগদানে</h4>
+      <div class="box formula">
+        <span class="tag">যখন নতুন Partner তার মূলধন অংশের চেয়ে বেশি টাকা দেয় (Bonus to Old Partners)</span>
+        <div class="formula-text">Bonus = নতুন Partner-এর প্রদত্ত টাকা − তার Capital Account-এ জমা হওয়া অংশ<br>এই Bonus পুরনো Partner-দের মধ্যে তাদের লাভ-ক্ষতি বণ্টন অনুপাতে ভাগ হয়</div>
+      </div>
+      <div class="box formula">
+        <span class="tag">যখন নতুন Partner তার মূলধন অংশের চেয়ে কম টাকা দেয় (Bonus to New Partner)</span>
+        <div class="formula-text">Bonus = নতুন Partner-এর Capital Account-এ জমা হওয়া অংশ − তার প্রদত্ত টাকা<br>এই Bonus পুরনো Partner-দের Capital থেকে বিয়োগ হয় (তাদের অনুপাত অনুযায়ী)</div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — Goodwill Method</span>
+        <p>A ও B-এর মোট মূলধন Tk. 80,000। C নতুন partner হিসেবে Tk. 30,000 দিয়ে ২৫% মালিকানা চায়। প্রশ্ন হলো, C-এর টাকা দিয়ে পুরো partnership-এর ইঙ্গিতকৃত মূল্য (implied value) কত?</p>
+        <p>Implied total value = 30,000 ÷ 25% = Tk. 120,000। বিদ্যমান নেট সম্পদ (80,000 + 30,000 = 110,000)-এর তুলনায় বেশি, তাই Goodwill = 120,000 − 110,000 = Tk. 10,000, যা পুরনো partner-দের (A, B) মধ্যে তাদের অনুপাতে ভাগ হবে।</p>
+      </div>
+
+      <h3>6.3 Retirement (অবসর) of a Partner</h3>
+      <p>একজন partner অবসর নিলে, তার Capital Account-এর balance নির্ধারণ করতে হয় (revaluation-সহ), তারপর তা পরিশোধ করতে হয় — নগদে, সম্পদ দিয়ে, অথবা promissory note দিয়ে।</p>
+      <ul>
+        <li>যদি অবসরপ্রাপ্ত partner তার Capital Account balance-এর <strong>চেয়ে বেশি</strong> পায় → বাকি partner-দের কাছ থেকে Bonus নেওয়া হচ্ছে বা Goodwill রেকর্ড হচ্ছে বলে ধরা হয়।</li>
+        <li>যদি অবসরপ্রাপ্ত partner তার Capital Account balance-এর <strong>চেয়ে কম</strong> নেয় → বাকি partner-দের Capital-এ Bonus যোগ হয়।</li>
+      </ul>
+
+      <h3>6.4 Revaluation of Assets and Liabilities</h3>
+      <p>যখনই partnership structure পরিবর্তন হয় (নতুন partner আসা বা পুরনো partner বিদায় নেওয়া), তখন সম্পদ ও দায়ের বর্তমান বাজারমূল্য (fair value) অনুযায়ী পুনর্মূল্যায়ন (revaluation) করা প্রয়োজন — যাতে নতুন/বিদায়ী partner-এর হিসাব ন্যায্যভাবে হয়।</p>
+      <div class="box formula">
+        <span class="tag">Revaluation Journal Entry নীতি</span>
+        <div class="formula-text">Asset মূল্য বাড়লে: Asset A/c Dr., Revaluation/Capital A/c (old ratio-তে বণ্টিত) Cr.<br>Asset মূল্য কমলে বা দায় বাড়লে: Capital A/c (old ratio-তে) Dr., Asset/Liability A/c Cr.</div>
+      </div>
+      <p>Revaluation-এর ফলাফল সবসময় <strong>পুরনো/বিদ্যমান partner-দের পুরনো লাভ-ক্ষতি বণ্টন অনুপাতে</strong> ভাগ হয় — কারণ এই লাভ/ক্ষতি হয়েছে নতুন partner আসার আগেই।</p>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Goodwill/Bonus method-এর মধ্যে পার্থক্য স্পষ্টভাবে বুঝে রাখো — exam-এ numerical প্রশ্নে দুইভাবেই আসতে পারে।</li>
+          <li>Revaluation gain/loss সবসময় পুরনো partner-দের পুরনো অনুপাতে ভাগ হয়।</li>
+          <li>Partnership-এর ৬টা মূল বৈশিষ্ট্য (mutual agency, limited life, unlimited liability ইত্যাদি) নাম বলতে পারতে হবে।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 7 ================= -->
+  <section class="chapter" id="ch7">
+    <div class="head">
+      <span class="accno">Acc. No. 07</span>
+      <h2>Preparation of Cash Flow Statement</h2>
+    </div>
+    <div class="body">
+
+      <h3>7.1 উদ্দেশ্য (Purpose)</h3>
+      <p>Cash Flow Statement দেখায় একটা নির্দিষ্ট সময়ে কোম্পানির নগদ অর্থ কোথা থেকে এলো এবং কোথায় ব্যয় হলো। এটা কোম্পানির তারল্য (liquidity), অর্থপ্রদানের সামর্থ্য (solvency) এবং নগদ ব্যবস্থাপনার মান বুঝতে সাহায্য করে — শুধু Net Income দেখে এগুলো বোঝা যায় না।</p>
+
+      <h3>7.2 তিন ধরনের Cash Flow Activities</h3>
+      <table>
+        <thead><tr><th>ধরন</th><th>কী কী অন্তর্ভুক্ত</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Operating Activities</strong></td><td>মূল ব্যবসায়িক কার্যক্রম — পণ্য বিক্রি থেকে নগদ প্রাপ্তি, সরবরাহকারী/কর্মচারীদের পরিশোধ, সুদ ও কর প্রদান</td></tr>
+          <tr><td><strong>Investing Activities</strong></td><td>দীর্ঘমেয়াদী সম্পদ ক্রয়-বিক্রয় — Plant Asset, বিনিয়োগ (securities), ঋণ প্রদান/আদায়</td></tr>
+          <tr><td><strong>Financing Activities</strong></td><td>মালিকানা ও ঋণ সংক্রান্ত — শেয়ার ইস্যু, dividend প্রদান, ঋণ গ্রহণ/পরিশোধ</td></tr>
+        </tbody>
+      </table>
+
+      <h3>7.3 Direct Method</h3>
+      <p>Operating Activities অংশে সরাসরি নগদ প্রাপ্তি ও প্রদানের খাতগুলো (cash collected from customers, cash paid to suppliers ইত্যাদি) আলাদাভাবে দেখানো হয়।</p>
+      <div class="box formula">
+        <span class="tag">Direct Method — মূল হিসাব</span>
+        <div class="formula-text">Cash Received from Customers = Sales Revenue + Decrease in A/R (অথবা − Increase in A/R)<br>Cash Paid to Suppliers = COGS + Increase in Inventory − Increase in A/P (বিপরীতটাও প্রযোজ্য)</div>
+      </div>
+
+      <h3>7.4 Indirect Method (সবচেয়ে বেশি ব্যবহৃত ও exam-এ common)</h3>
+      <p>Net Income থেকে শুরু করে non-cash items ও working capital-এর পরিবর্তন সমন্বয় করে Operating Cash Flow বের করা হয়।</p>
+
+      <div class="box formula">
+        <span class="tag">Indirect Method — Operating Activities সমন্বয়</span>
+        <div class="formula-text">
+          Net Income<br>
+          (+) Depreciation/Amortization Expense (non-cash)<br>
+          (+) Loss on Sale of Asset / (−) Gain on Sale of Asset<br>
+          (+) Decrease in Current Assets (A/R, Inventory, Prepaid) / (−) Increase<br>
+          (+) Increase in Current Liabilities (A/P, Accrued) / (−) Decrease<br>
+          = Net Cash Provided by Operating Activities
+        </div>
+      </div>
+
+      <div class="box example">
+        <span class="tag">Example — Indirect Method (আংশিক)</span>
+        <table>
+          <thead><tr><th>বিবরণ</th><th class="num">Tk.</th></tr></thead>
+          <tbody>
+            <tr><td>Net Income</td><td class="num">50,000</td></tr>
+            <tr><td>(+) Depreciation Expense</td><td class="num">8,000</td></tr>
+            <tr><td>(−) Increase in Accounts Receivable</td><td class="num">(5,000)</td></tr>
+            <tr><td>(+) Increase in Accounts Payable</td><td class="num">3,000</td></tr>
+            <tr><td>(−) Increase in Inventory</td><td class="num">(4,000)</td></tr>
+            <tr><th>Net Cash from Operating Activities</th><th class="num">52,000</th></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>7.5 Investing ও Financing Activities উদাহরণ</h3>
+      <div class="taccount">
+        <div class="title">Investing Activities</div>
+        <div class="rows"><div class="side debit" style="border-right:none; width:100%;">
+          <div class="rowline"><span>Sale of Equipment</span><span>+</span></div>
+          <div class="rowline"><span>Purchase of Land</span><span>−</span></div>
+          <div class="rowline"><span>Purchase of Investment</span><span>−</span></div>
+        </div></div>
+      </div>
+      <div class="taccount">
+        <div class="title">Financing Activities</div>
+        <div class="rows"><div class="side debit" style="border-right:none; width:100%;">
+          <div class="rowline"><span>Issue of Common Stock</span><span>+</span></div>
+          <div class="rowline"><span>Payment of Dividend</span><span>−</span></div>
+          <div class="rowline"><span>Repayment of Loan</span><span>−</span></div>
+        </div></div>
+      </div>
+
+      <h3>7.6 Analysis of Cash Flow Statement</h3>
+      <ul>
+        <li><strong>Free Cash Flow</strong> = Operating Cash Flow − Capital Expenditures — কোম্পানির হাতে কতটা "মুক্ত" নগদ আছে তা বোঝায়।</li>
+        <li>শক্তিশালী কোম্পানির Operating Activities থেকে ইতিবাচক (positive) নগদ প্রবাহ থাকা উচিত — যদি শুধু Financing থেকে (ঋণ করে) টিকে থাকে, সেটা ঝুঁকিপূর্ণ লক্ষণ।</li>
+        <li>Net Income বেশি কিন্তু Operating Cash Flow কম হলে — এটা receivable/inventory ব্যবস্থাপনায় সমস্যার ইঙ্গিত দিতে পারে।</li>
+      </ul>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>৩ ধরনের activity মনে রাখো: Operating (দৈনন্দিন), Investing (সম্পদ), Financing (মালিকানা+ঋণ)।</li>
+          <li>Indirect Method-এ Depreciation সবসময় যোগ হয়, কারণ এটা non-cash expense।</li>
+          <li>Current Asset বাড়লে বিয়োগ, Current Liability বাড়লে যোগ (Indirect Method-এ) — এই দিক ঠিক রাখা জরুরি।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 8 ================= -->
+  <section class="chapter" id="ch8">
+    <div class="head">
+      <span class="accno">Acc. No. 08</span>
+      <h2>Preparation of Value Added Statement</h2>
+    </div>
+    <div class="body">
+
+      <h3>8.1 Value Added Statement কী ও কেন</h3>
+      <p>Value Added Statement (VAS) দেখায় একটা প্রতিষ্ঠান তার কার্যক্রমের মাধ্যমে কতটা "মূল্য সংযোজন" (wealth creation) করেছে, এবং সেই সৃষ্ট মূল্য কীভাবে বিভিন্ন stakeholder-দের (কর্মচারী, সরকার, ঋণদাতা, শেয়ারহোল্ডার, ব্যবসা নিজে) মধ্যে বণ্টিত হলো। এটা traditional Income Statement-এর একটা সম্প্রসারিত (extended) সামাজিক প্রতিবেদন — শুধু মালিকদের লাভ না দেখিয়ে, সমাজের ভাগীদারদের অবদান-বণ্টন দেখায়।</p>
+
+      <div class="box formula">
+        <span class="tag">Value Added নির্ধারণের মূল হিসাব</span>
+        <div class="formula-text">Value Added = Total Revenue (Sales + Other Income) − Cost of Bought-in Materials &amp; Services (বহিরাগত সরবরাহকারীদের কাছ থেকে কেনা উপকরণ ও সেবার খরচ)</div>
+      </div>
+
+      <h3>8.2 Format — দুই অংশে বিভক্ত</h3>
+      <p><strong>প্রথম অংশ:</strong> কীভাবে Value Added সৃষ্টি হলো (উৎস)। <strong>দ্বিতীয় অংশ:</strong> সৃষ্ট Value কীভাবে বণ্টিত হলো (application/distribution)।</p>
+
+      <div class="box example">
+        <span class="tag">নমুনা Value Added Statement Format</span>
+        <table>
+          <thead><tr><th colspan="2">A. Value Added-এর উৎস (Generation)</th></tr></thead>
+          <tbody>
+            <tr><td>Sales Revenue</td><td class="num">xxx</td></tr>
+            <tr><td>Less: Cost of Bought-in Materials &amp; Services</td><td class="num">(xxx)</td></tr>
+            <tr><th>Value Added</th><th class="num">xxx</th></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th colspan="2">B. Value Added-এর বণ্টন (Application)</th></tr></thead>
+          <tbody>
+            <tr><td>To Employees — বেতন, ভাতা, বোনাস</td><td class="num">xxx</td></tr>
+            <tr><td>To Government — কর, শুল্ক</td><td class="num">xxx</td></tr>
+            <tr><td>To Providers of Capital — ঋণের সুদ, শেয়ারহোল্ডারদের dividend</td><td class="num">xxx</td></tr>
+            <tr><td>To Business (Retained) — Depreciation + Retained Profit</td><td class="num">xxx</td></tr>
+            <tr><th>Total Value Added Distributed</th><th class="num">xxx</th></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>8.3 Value Added Statement বনাম Income Statement</h3>
+      <table>
+        <thead><tr><th>বিষয়</th><th>Income Statement</th><th>Value Added Statement</th></tr></thead>
+        <tbody>
+          <tr><td>ফোকাস</td><td>মালিকদের লাভ (Net Profit)</td><td>সব stakeholder-দের মধ্যে সৃষ্ট সম্পদের বণ্টন</td></tr>
+          <tr><td>দর্শক</td><td>শেয়ারহোল্ডার/মালিক</td><td>কর্মচারী, সরকার, ঋণদাতা, শেয়ারহোল্ডার — সবাই</td></tr>
+          <tr><td>গুরুত্ব</td><td>Profit Maximization</td><td>Social/Team Performance ও অবদান</td></tr>
+        </tbody>
+      </table>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Value Added = Sales − Bought-in materials/services — সহজ formula মুখস্থ রাখো।</li>
+          <li>বণ্টন হয় চারটা পক্ষে: Employees, Government, Capital Providers, Business (retained)।</li>
+          <li>VAS একটা "সামাজিক" প্রতিবেদন — শুধু মালিক না, সবাইকে কেন্দ্র করে তৈরি।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CHAPTER 9 ================= -->
+  <section class="chapter" id="ch9">
+    <div class="head">
+      <span class="accno">Acc. No. 09</span>
+      <h2>Accounting Aspect of VAT</h2>
+    </div>
+    <div class="body">
+
+      <h3>9.1 VAT (Value Added Tax) — বেসিক ধারণা</h3>
+      <p>VAT হলো পণ্য বা সেবার প্রতিটা উৎপাদন/বিতরণ পর্যায়ে সৃষ্ট "মূল্য সংযোজনের" ওপর আরোপিত পরোক্ষ কর (indirect tax)। শেষ ভোক্তাই (final consumer) প্রকৃতপক্ষে VAT বহন করে, কিন্তু ব্যবসায়ীরা এটা সংগ্রহ করে সরকারের কাছে জমা দেয়।</p>
+
+      <div class="box formula">
+        <span class="tag">মূল হিসাব</span>
+        <div class="formula-text">Output VAT = বিক্রয়ের ওপর গ্রাহকের কাছ থেকে সংগৃহীত VAT<br>Input VAT = ক্রয়ের সময় সরবরাহকারীকে প্রদত্ত VAT<br>Net VAT Payable = Output VAT − Input VAT (Tax Credit)</div>
+      </div>
+
+      <h3>9.2 VAT আইনের অধীনে প্রয়োজনীয় বই ও রেজিস্টার</h3>
+      <table>
+        <thead><tr><th>বই/রেজিস্টার</th><th>উদ্দেশ্য</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Purchase Account Book (Purchase Register)</strong></td><td>সব ক্রয় লেনদেন ও তার সাথে সংশ্লিষ্ট Input VAT রেকর্ড রাখা</td></tr>
+          <tr><td><strong>Sales Account Book (Sales Register)</strong></td><td>সব বিক্রয় লেনদেন ও Output VAT রেকর্ড রাখা</td></tr>
+          <tr><td><strong>Invoice Book (Tax Invoice)</strong></td><td>প্রতিটা বিক্রয়ের জন্য VAT-সহ ইনভয়েস ইস্যু করা ও সংরক্ষণ করা — VAT দাবির মূল প্রমাণপত্র</td></tr>
+          <tr><td><strong>Account Current (Current Account with VAT Authority)</strong></td><td>VAT কর্তৃপক্ষের সাথে চলমান হিসাব — জমা (deposit), ক্রেডিট (credit), সমন্বয় (adjustment) ও ফেরত (refund)-এর সার্বক্ষণিক balance রাখা</td></tr>
+        </tbody>
+      </table>
+
+      <h3>9.3 বিভিন্ন পর্যায়ে VAT-এর Accounting Treatment</h3>
+
+      <h4>ক) ক্রয়ের সময় (Purchase)</h4>
+      <div class="taccount">
+        <div class="title">Journal Entry — Purchase</div>
+        <div class="rows"><div class="side debit">
+          <div class="rowline"><span>Purchases A/c</span><span>Dr.</span></div>
+          <div class="rowline"><span>Input VAT A/c</span><span>Dr.</span></div>
+        </div><div class="side credit">
+          <div class="rowline"><span>Cash/Accounts Payable A/c</span><span>Cr.</span></div>
+        </div></div>
+      </div>
+
+      <h4>খ) বিক্রয়ের সময় (Sales)</h4>
+      <div class="taccount">
+        <div class="title">Journal Entry — Sales</div>
+        <div class="rows"><div class="side debit">
+          <div class="rowline"><span>Cash/Accounts Receivable A/c</span><span>Dr.</span></div>
+        </div><div class="side credit">
+          <div class="rowline"><span>Sales A/c</span><span>Cr.</span></div>
+          <div class="rowline"><span>Output VAT A/c</span><span>Cr.</span></div>
+        </div></div>
+      </div>
+
+      <h4>গ) Withholding VAT (উৎসে VAT কর্তন)</h4>
+      <p>নির্দিষ্ট ক্ষেত্রে (যেমন সরকারি প্রতিষ্ঠান বা নির্দিষ্ট সেবা ক্রয়ে) ক্রেতা সরাসরি সরবরাহকারীকে পুরো VAT না দিয়ে একটা অংশ কেটে রেখে সরাসরি সরকারের কাছে জমা দেয় (Withholding VAT বা VAT Deducted at Source — VDS)।</p>
+      <div class="box formula">
+        <span class="tag">Withholding VAT Entry (ক্রেতার বইতে)</span>
+        <div class="formula-text">Purchases/Expense A/c ... Dr.<br>&nbsp;&nbsp;&nbsp;&nbsp;Accounts Payable/Cash A/c ... Cr. (নিট প্রদত্ত অংশ)<br>&nbsp;&nbsp;&nbsp;&nbsp;VAT Deducted at Source (Payable) A/c ... Cr. (কর্তনকৃত অংশ)</div>
+      </div>
+
+      <h4>ঘ) Treasury Deposit (রাজস্ব খাতে জমা)</h4>
+      <p>সংগৃহীত নিট VAT নির্দিষ্ট সময়ে (মাসিক) সরকারি কোষাগারে (Treasury) জমা দিতে হয়।</p>
+      <div class="taccount">
+        <div class="title">Treasury Deposit Entry</div>
+        <div class="rows"><div class="side debit">
+          <div class="rowline"><span>Output VAT A/c</span><span>Dr.</span></div>
+        </div><div class="side credit">
+          <div class="rowline"><span>Input VAT A/c</span><span>Cr.</span></div>
+          <div class="rowline"><span>Cash/Bank A/c (নিট প্রদেয়)</span><span>Cr.</span></div>
+        </div></div>
+      </div>
+
+      <h4>ঙ) Tax Credit ও Tax Refund/Adjustment</h4>
+      <ul>
+        <li><strong>Tax Credit:</strong> Input VAT-কে Output VAT-এর বিপরীতে সমন্বয় (offset) করার অধিকার — এটাই VAT সিস্টেমের মূল ভিত্তি, যাতে একই মূল্যের ওপর একাধিকবার কর না বসে (cascading এড়ানো)।</li>
+        <li><strong>Tax Refund:</strong> যদি কোনো সময়ে Input VAT, Output VAT-এর চেয়ে বেশি হয়ে যায় (যেমন রপ্তানিকারকদের ক্ষেত্রে), তাহলে অতিরিক্ত অংশ ফেরত পাওয়ার আবেদন করা যায়, অথবা তা পরবর্তী মাসে সমন্বয় (carry forward/adjustment) করা যায়।</li>
+      </ul>
+
+      <div class="box example">
+        <span class="tag">Example — Net VAT Payable হিসাব</span>
+        <p>একটা মাসে কোম্পানির বিক্রয় Tk. 500,000 (VAT 15% হারে Output VAT = 75,000)। একই মাসে ক্রয় Tk. 300,000 (Input VAT = 45,000)।</p>
+        <p>Net VAT Payable = Output VAT − Input VAT = 75,000 − 45,000 = <strong>Tk. 30,000</strong> — এই পরিমাণ Treasury-তে জমা দিতে হবে।</p>
+      </div>
+
+      <div class="quickbox">
+        <span class="tag">Quick Recall</span>
+        <ul>
+          <li>Output VAT (বিক্রয়ে সংগৃহীত) − Input VAT (ক্রয়ে প্রদত্ত) = Net Payable — এই মূল formula সবচেয়ে গুরুত্বপূর্ণ।</li>
+          <li>৪টা প্রধান বই মনে রাখো: Purchase Book, Sales Book, Invoice Book, Account Current।</li>
+          <li>Withholding VAT আলাদা account-এ (VDS Payable) রাখতে হয় — সরাসরি Input/Output VAT-এর সাথে মেশানো যাবে না।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ledger-divider">
+
+  <section class="chapter">
+    <div class="head">
+      <span class="accno">Final Notes</span>
+      <h2>Exam-এর আগে শেষ Revision Checklist</h2>
+    </div>
+    <div class="body">
+      <div class="box example">
+        <span class="tag">দ্রুত Revision-এর জন্য যা করবে</span>
+        <ol>
+          <li>প্রতিটা chapter-এর <strong>লাল (formula)</strong> বক্সগুলো একবার চোখ বুলিয়ে নাও — numerical প্রশ্নের ভিত্তি এখানেই।</li>
+          <li><strong>সবুজ (IAS/IFRS)</strong> বক্স থেকে standard-এর নাম-নম্বর মিলিয়ে মুখস্থ রাখো — theoretical প্রশ্নে সরাসরি আসে।</li>
+          <li>প্রতিটা chapter শেষে থাকা <strong>Quick Recall</strong> অংশটা শেষ মুহূর্তের revision-এর জন্য সবচেয়ে কার্যকর।</li>
+          <li>Depreciation, Bond Amortization, Cash Flow (Indirect), VAT নিট হিসাব — এই চারটা topic-এ numerical practice সবচেয়ে বেশি জরুরি।</li>
+        </ol>
+      </div>
+      <a class="top-link" href="#ch1">↑ শুরুতে ফিরে যাও</a>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<script>
+  // Highlight active TOC link on scroll
+  const links = document.querySelectorAll('.sidebar a');
+  const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function onScroll(){
+    let idx = 0;
+    const y = window.scrollY + 120;
+    sections.forEach((sec, i) => { if (sec.offsetTop <= y) idx = i; });
+    links.forEach(a => a.classList.remove('active'));
+    if (links[idx]) links[idx].classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll);
+  onScroll();
+</script>
+</body>
+</html>
